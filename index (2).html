@@ -1,0 +1,109 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATTHEV XCIV</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=IBM+Plex+Mono&family=IBM+Plex+Sans+Thai:wght@400;600&family=Kanit:wght@300;600&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<style>
+:root{--bg:#f2f2f2;--ink:#141414;--card:#ffffff;--accent:#141414;--line:#bdbdbd;--paper:#fbfbf8;--f:'IBM Plex Sans Thai'}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) center/cover fixed;color:var(--ink);font:15px/1.6 var(--f),sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:end;border-bottom:4px solid var(--ink);padding:16px;max-width:480px;margin:auto}
+h1{font:700 26px/1 'Bodoni Moda',serif;margin:0}h2{font-size:34px;line-height:1.2;margin:8px 0 16px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:center;border-bottom:1px solid var(--ink)}
+nav a{padding:10px 12px;color:var(--ink);text-decoration:none}nav a.on{background:var(--accent);color:var(--card)}
+input,select,textarea,button{font:inherit;width:100%;padding:8px;margin:4px 0;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--accent);color:var(--card);border-color:var(--accent);cursor:pointer;width:auto;padding:8px 16px}
+.ph{aspect-ratio:4/5;border:1px solid var(--line);background:var(--card) center/cover;display:grid;place-items:center;color:var(--line)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.slides>div{flex:0 0 100%;scroll-snap-align:start}.slides .ph{aspect-ratio:16/10}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}.grid>div:first-child{grid-column:1/-1}
+.card{border-top:2px solid var(--ink);padding-top:6px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.box{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:10px}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;background:var(--accent)}
+.slip{background:var(--paper) repeating-linear-gradient(107deg,#0000 0 60px,#0000000a 90px,#fff8 93px,#0000 130px);color:#141414;padding:28px 18px;font-family:'IBM Plex Mono','Sarabun',monospace;
+clip-path:polygon(0 8px,5% 0,10% 8px,15% 0,20% 8px,25% 0,30% 8px,35% 0,40% 8px,45% 0,50% 8px,55% 0,60% 8px,65% 0,70% 8px,75% 0,80% 8px,85% 0,90% 8px,95% 0,100% 8px,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.slip hr{border:0;border-top:2px dashed #777;margin:14px 0}.slip input,.slip select,.slip textarea{background:#fff9;color:#141414;border:0;border-bottom:1px dashed #777}
+.code{height:48px;background:repeating-linear-gradient(90deg,#141414 0 2px,#0000 2px 4px,#141414 4px 7px,#0000 7px 9px,#141414 9px 10px,#0000 10px 14px)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px;font-size:13px}.full{background:#141414;color:#fff}
+.c{text-align:center}small{opacity:.7}summary{font-weight:600;padding:8px 0}
+</style></head><body>
+<header><h1 id="shop"></h1><small>คิวคอมมิชชัน</small></header><nav id="nav"></nav><main id="app">กำลังโหลด…</main>
+<p class="c"><a href="#admin" style="color:var(--line)">แอดมิน</a></p>
+<script>
+// ใส่ค่าจาก Supabase > Project Settings > API
+const URL_='', KEY='';
+const $=s=>document.querySelector(s), E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEF={shop:'MATTHEV XCIV',notice:'ประกาศร้าน: แก้ข้อความนี้ในโหมดแอดมิน',thanks:'ขอบคุณที่อุดหนุนนะคะ',about:'ข้อมูลเกี่ยวกับศิลปิน',full:'',font:'IBM Plex Sans Thai',logo:'',bg:'',avatar:'',
+colors:{bg:'#f2f2f2',ink:'#141414',card:'#ffffff',accent:'#141414',line:'#bdbdbd',paper:'#fbfbf8'},
+banners:[{img:'',text:'พื้นที่แบนเนอร์'}],cats:[{name:'ลายเส้นปกติ'},{name:'จิบิ'}],
+works:[{img:'',name:'ครึ่งตัว',cat:'ลายเส้นปกติ',price:0,sold:0,rating:0},{img:'',name:'จิบิเต็มตัว',cat:'จิบิ',price:0,sold:0,rating:0}],
+opts:[{name:'เพิ่มตัวละคร',price:0},{name:'ฉากหลัง',price:0}],links:[{name:'Facebook',url:''}]};
+let S=DEF,D={reviews:[],queue:[]},pick='',pw='',orders=[],month=new Date(),slide=0;
+async function rpc(fn,body={}){
+ if(!URL_)throw Error('โหมดตัวอย่าง: ยังไม่ได้เชื่อม Supabase');
+ const r=await fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const t=await r.text(), j=t?JSON.parse(t):null;
+ if(!r.ok||j?.error)throw Error(j?.message||j?.error||'เชื่อมต่อไม่สำเร็จ');return j}
+async function load(){try{D=await rpc('get_public');S={...DEF,...D.site}}catch(e){if(URL_)alert(e.message)}show()}
+const img=(u,cls='')=>`<div class="ph ${cls}" ${u?`style="background-image:url('${E(u)}')"`:''}>${u?'':'รูป'}</div>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function theme(){for(const k in S.colors)document.documentElement.style.setProperty('--'+k,S.colors[k]);document.documentElement.style.setProperty('--f',`'${S.font}'`);document.body.style.backgroundImage=S.bg?`url('${S.bg}')`:'';$('#shop').textContent=S.shop}
+const pages={home:['หน้าแรก',()=>`<div class="slides">${S.banners.map(b=>`<div>${img(b.img)}<b>${E(b.text)}</b></div>`).join('')}</div>
+<input id="q" placeholder="ค้นหาผลงาน" oninput="cards()"><div class="row"><select id="cat" onchange="cards()"><option value="">ทุกลายเส้น</option>${S.cats.map(c=>`<option>${E(c.name)}</option>`).join('')}</select>
+<select id="sort" onchange="cards()"><option value="">แนะนำ</option><option value="lo">ราคาต่ำก่อน</option><option value="sold">ขายดี</option><option value="rating">คะแนนสูง</option></select></div><div class="grid" id="cards"></div>`],
+queue:['คิวงาน',()=>`<h2>คิวงาน</h2>`+(D.queue.map(o=>`<div class="box"><div class="row"><b>#${o.no} ${E(o.work)}</b><span>${E(o.status)}</span></div><small>${E(o.email)} | ${E(o.pay)}</small><div class="bar"><i style="width:${+o.progress}%"></i></div><small>${+o.progress}%</small></div>`).join('')||'<p>ยังไม่มีคิว จองเป็นคนแรกได้เลย</p>')],
+book:['จองคิว',booking],
+review:['รีวิว',()=>`<h2>รีวิว</h2><div class="box"><input id="rn" placeholder="ชื่อ"><select id="rs">${[5,4,3,2,1].map(n=>`<option value="${n}">${stars(n)}</option>`).join('')}</select><textarea id="rb" placeholder="เล่าความประทับใจ"></textarea><button onclick="review()">ส่งรีวิว</button></div>`+D.reviews.map(r=>`<div class="box">${stars(r.stars)}<p>${E(r.body)}</p><small>${E(r.name)}</small></div>`).join('')],
+contact:['ติดต่อ',()=>`<h2>${E(S.shop)}</h2>${img(S.avatar)}<p style="white-space:pre-line">${E(S.about)}</p>${S.links.map(l=>`<div class="box"><a href="${/^https?:/.test(l.url)?E(l.url):'#contact'}" target="_blank" rel="noopener">${E(l.name)}</a></div>`).join('')}`]};
+function show(){const p=location.hash.slice(1)||'home';theme();$('#nav').innerHTML=Object.entries(pages).map(([k,v])=>`<a href="#${k}" class="${k==p?'on':''}">${v[0]}</a>`).join('');
+ $('#app').innerHTML=p=='admin'?admin():(pages[p]||pages.home)[1]();if($('#cards'))cards();if($('#work'))total()}
+function cards(){const q=$('#q').value.toLowerCase(),c=$('#cat').value,s=$('#sort').value,h=hearts();
+ let l=S.works.map((w,i)=>({...w,i})).filter(w=>w.name.toLowerCase().includes(q)&&(!c||w.cat==c));
+ if(s)l.sort((a,b)=>s=='lo'?a.price-b.price:b[s]-a[s]);
+ $('#cards').innerHTML=l.map(w=>`<div class="card">${img(w.img)}<div class="row"><b>${E(w.name)}</b><button onclick="heart(${w.i})" aria-label="ถูกใจ">${h.includes(w.name)?'♥':'♡'}</button></div>${+w.price} บาท<br><small>ขายแล้ว ${+w.sold} | ★ ${+w.rating}</small><br><button onclick="pick=S.works[${w.i}].name;location.hash='book'">จอง</button></div>`).join('')||'<p>ไม่พบผลงาน ลองคำค้นอื่น</p>'}
+function hearts(){try{return JSON.parse(localStorage.hearts||'[]')}catch(e){return[]}}
+function heart(i){const n=S.works[i].name,h=hearts();try{localStorage.hearts=JSON.stringify(h.includes(n)?h.filter(x=>x!=n):[...h,n])}catch(e){}cards()}
+function cal(){const y=month.getFullYear(),m=month.getMonth(),f=S.full.split(',').map(x=>x.trim());let h='<i></i>'.repeat(new Date(y,m,1).getDay());
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++)h+=`<span class="${f.includes(`${y}-${String(m+1).padStart(2,0)}-${String(d).padStart(2,0)}`)?'full':''}">${d}</span>`;
+ return `<div class="row"><button onclick="move(-1)">‹</button><b>${month.toLocaleDateString('th-TH',{month:'long',year:'numeric'})}</b><button onclick="move(1)">›</button></div><div class="cal">${['อา','จ','อ','พ','พฤ','ศ','ส'].map(d=>`<b>${d}</b>`).join('')}${h}</div><small>ช่องดำ = คิวเต็ม</small>`}
+function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);$('#cal').innerHTML=cal()}
+const head=(no,t)=>`<div class="c">${S.logo?`<img src="${E(S.logo)}" style="max-height:70px">`:'[ โลโก้ ]'}<br><b>${E(S.shop)}</b><br>ออเดอร์ ${no}<br>${t.toLocaleString('th-TH')}</div><hr>`;
+const foot=()=>`<hr><div class="code"></div><p class="c">${E(S.thanks)}</p>`;
+function booking(){return `<div class="slip">${head('(ออกเมื่อจอง)',new Date())}<p>${E(S.notice)}</p><div id="cal">${cal()}</div><hr>
+<input id="name" placeholder="ชื่อแอคเคานต์"><input id="email" type="email" placeholder="อีเมล"><select id="work" onchange="total()">${S.works.map(w=>`<option ${w.name==pick?'selected':''}>${E(w.name)}</option>`).join('')}</select>
+<input id="fandom" placeholder="ด้อม"><textarea id="detail" placeholder="รายละเอียดงาน"></textarea>รูปเรฟ<input type="file" id="ref" accept="image/*">
+<hr><label class="row">จำนวนงาน<input id="qty" type="number" min="1" max="20" value="1" oninput="total()" style="width:70px"></label>
+${S.opts.map((o,i)=>`<label class="row">${E(o.name)} (+${+o.price})<input class="opt" data-i="${i}" type="number" min="0" max="20" value="0" oninput="total()" style="width:70px"></label>`).join('')}
+<hr><div id="sum"></div><button id="go" onclick="book()" style="width:100%">ยืนยันจองคิว</button>${foot()}</div>`}
+function lines(items,t){return `<div class="row"><small>จำนวน / รายการ</small><small>ราคา</small></div>${items.map(x=>`<div class="row"><span>${+x[0]} × ${E(x[1])}</span><span>${+x[2]}</span></div>`).join('')}<hr><div class="row"><b>ยอดรวม</b><b>${+t} บาท</b></div>`}
+function chosen(){const w=S.works.find(w=>w.name==$('#work').value),q=Math.max(1,Math.min(20,+$('#qty').value||1)),items=[[q,w?.name,q*(w?.price||0)]],opts={};
+ document.querySelectorAll('.opt').forEach(e=>{const o=S.opts[e.dataset.i],n=Math.max(0,Math.min(20,+e.value||0));if(n){opts[o.name]=n;items.push([n,o.name,n*o.price])}});
+ return{q,items,opts,total:items.reduce((a,x)=>a+x[2],0)}}
+function total(){const c=chosen();$('#sum').innerHTML=lines(c.items,c.total)}
+function shrink(file,max=900){return new Promise((ok,no)=>{if(!file)return ok('');const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL(file.type=='image/png'?'image/png':'image/jpeg',.8));URL.revokeObjectURL(i.src)};i.onerror=no;i.src=URL.createObjectURL(file)})}
+async function book(){const v=k=>$('#'+k).value.trim();if(!v('name')||!/.+@.+\..+/.test(v('email')))return alert('กรอกชื่อแอคเคานต์และอีเมลให้ถูกต้อง');
+ const c=chosen();$('#go').disabled=true;
+ try{const o={name:v('name'),email:v('email'),work:v('work'),fandom:v('fandom'),detail:v('detail'),ref:await shrink($('#ref').files[0]),qty:c.q,opts:c.opts};
+  const r=URL_?await rpc('book',{o}):{no:'ตัวอย่าง',at:Date.now(),items:c.items,total:c.total};
+  $('#app').innerHTML=`<div class="slip" id="done">${head('#'+r.no,new Date(r.at))}${E(o.name)}<br>ด้อม: ${E(o.fandom)}<hr>${lines(r.items,r.total)}${foot()}</div><button onclick="save()">บันทึกเป็นรูป</button>${URL_?'':'<p>โหมดตัวอย่าง ออเดอร์นี้ยังไม่ถูกบันทึก</p>'}`;
+  scrollTo(0,0);if(URL_)D=await rpc('get_public')}catch(e){alert(e.message);if($('#go'))$('#go').disabled=false}}
+async function save(){try{const a=document.createElement('a');a.href=await htmlToImage.toPng($('#done'),{pixelRatio:2});a.download='receipt.png';a.click()}catch(e){alert('บันทึกไม่สำเร็จ ใช้การแคปหน้าจอแทนได้')}}
+async function review(){try{if(!$('#rn').value.trim()||!$('#rb').value.trim())return alert('กรอกชื่อและข้อความก่อน');await rpc('add_review',{n:$('#rn').value,s:+$('#rs').value,b:$('#rb').value});await load()}catch(e){alert(e.message)}}
+// ---------- แอดมิน ----------
+const LIST={banners:['แบนเนอร์',{img:'',text:''}],cats:['หมวดลายเส้น',{name:''}],works:['ผลงาน',{img:'',name:'',cat:'',price:0,sold:0,rating:0}],opts:['ออปชัน',{name:'',price:0}],links:['ลิงก์โซเชียล',{name:'',url:''}]};
+const TH={img:'รูป',text:'ข้อความ',name:'ชื่อ',cat:'หมวด (ให้ตรงกับชื่อหมวด)',price:'ราคา',sold:'ยอดขาย',rating:'คะแนน',url:'ลิงก์',shop:'ชื่อร้าน',notice:'ประกาศ',thanks:'ข้อความขอบคุณ',about:'ข้อมูลติดต่อ',full:'วันคิวเต็ม เช่น 2027-01-05, 2027-01-06',logo:'โลโก้',bg:'พื้นหลัง',avatar:'รูปโปรไฟล์'};
+function field(path,k,v){const p=`'${path}'`;
+ if(['img','logo','bg','avatar'].includes(k))return `<label>${TH[k]} ${v?'(มีรูปแล้ว)':''}<input type="file" accept="image/*" onchange="upload(this,${p})"></label><button onclick="set(${p},'');show()">ลบรูป</button>`;
+ return `<label>${TH[k]||k}<${['notice','about'].includes(k)?'textarea':'input'} ${typeof v=='number'?'type="number"':''} onchange="set(${p},${typeof v=='number'?'+this.value':'this.value'})"${['notice','about'].includes(k)?`>${E(v)}</textarea>`:` value="${E(v)}">`}</label>`}
+function set(path,v){const k=path.split('.'),last=k.pop();k.reduce((o,x)=>o[x],S)[last]=v}
+async function upload(el,p){set(p,await shrink(el.files[0]));show()}
+function admin(){if(!pw)return `<h2>แอดมิน</h2><input id="pw" type="password" placeholder="รหัส"><button onclick="login()">เข้าสู่ระบบ</button>`;
+ const sel=(o,k,a)=>`<select onchange="act('order',{id:${o.id},${k}:${k=='progress'?'+':''}this.value})">${a.map(x=>`<option ${x==o[k]?'selected':''}>${x}</option>`).join('')}</select>`;
+ return `<h2>แอดมิน</h2><details open><summary>คิวและการชำระเงิน (${orders.length})</summary>${orders.map(o=>`<div class="box"><b>#${o.id} ${E(o.name)}</b> ${+o.total} บาท<br>${E(o.email)}<br>${(o.items||[]).map(x=>E(x[0]+' × '+x[1])).join(', ')}<br>${E(o.fandom)}: ${E(o.detail)}${o.ref?`<img src="${E(o.ref)}" style="width:100%">`:''}${sel(o,'status',['รอคิว','กำลังวาด','เสร็จแล้ว','ยกเลิก'])}${sel(o,'pay',['ยังไม่ชำระ','มัดจำแล้ว','ชำระครบ'])}${sel(o,'progress',[0,50,100])}<button onclick="confirm('ลบออเดอร์นี้?')&&act('delorder',{id:${o.id}})">ลบ</button></div>`).join('')}</details>
+<details><summary>รีวิว</summary>${D.reviews.map(r=>`<div class="box">${E(r.name)}: ${E(r.body)} <button onclick="act('delreview',{id:${r.id}})">ลบ</button></div>`).join('')}</details>
+<details><summary>ข้อความและรูปร้าน</summary>${['shop','notice','thanks','about','full','logo','bg','avatar'].map(k=>field(k,k,S[k])).join('')}</details>
+${Object.entries(LIST).map(([n,[label]])=>`<details><summary>${label}</summary>${S[n].map((r,i)=>`<div class="box">${Object.entries(r).map(([k,v])=>field(`${n}.${i}.${k}`,k,v)).join('')}<button onclick="S.${n}.splice(${i},1);show()">ลบรายการ</button></div>`).join('')}<button onclick="S.${n}.push({...LIST.${n}[1]});show()">เพิ่ม</button></details>`).join('')}
+<details><summary>สีและฟอนต์</summary>${Object.entries({bg:'พื้นหลัง',ink:'ตัวอักษร',card:'การ์ด',accent:'ปุ่ม/เมนู',line:'เส้น',paper:'กระดาษใบเสร็จ'}).map(([k,t])=>`<label class="row">${t}<input type="color" value="${E(S.colors[k])}" onchange="set('colors.${k}',this.value);theme()" style="width:60px;height:40px"></label>`).join('')}<select onchange="S.font=this.value;theme()">${['IBM Plex Sans Thai','Sarabun','Kanit'].map(f=>`<option ${f==S.font?'selected':''}>${f}</option>`).join('')}</select></details>
+<button onclick="act('save',S)" style="width:100%">บันทึกการแก้ไขร้าน</button><input id="np" type="password" placeholder="รหัสใหม่ (6 ตัวขึ้นไป)"><button onclick="changePw()">เปลี่ยนรหัส</button>`}
+async function act(a,p){try{const r=await rpc('admin',{pw,act:a,p});orders=r.orders;if(a=='save'){alert('บันทึกแล้ว')}if(a=='delreview')D.reviews=D.reviews.filter(x=>x.id!=p.id);if(a!='order')show();return true}catch(e){alert(e.message);return false}}
+async function login(){pw=$('#pw').value;try{orders=(await rpc('admin',{pw,act:'list'})).orders;S=structuredClone(S);show()}catch(e){pw='';alert(e.message)}}
+async function changePw(){const n=$('#np').value;if(await act('pw',{new:n})){pw=n;alert('เปลี่ยนรหัสแล้ว')}}
+onhashchange=show;load();
+</script></body></html>
